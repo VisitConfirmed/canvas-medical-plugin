@@ -1,0 +1,19 @@
+[project]
+name = "visitconfirmed-canvas-medical"
+version = "0.1.0"
+description = "Visit Confirmed appointment-event connector for Canvas Medical"
+# Canvas plugins run on the Canvas runtime, which is Python 3.11/3.12 — NOT the
+# 3.14 the main Visit Confirmed Django app targets. Keep this pinned to the
+# Canvas-supported range.
+requires-python = ">=3.11,<3.13"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "canvas[test-utils]",
+    "pytest",
+]
+
+[tool.pytest.ini_options]
+python_files = ["test_*.py"]
+testpaths = ["tests"]

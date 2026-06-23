@@ -1,0 +1,29 @@
+{
+    "sdk_version": "0.1.4",
+    "plugin_version": "0.1.0",
+    "name": "visit_confirmed",
+    "description": "Sends appointment lifecycle events to Visit Confirmed, which runs AI-driven two-way SMS and voice outreach to confirm, reschedule, and rebook appointments and reduce no-shows. For scheduling teams at any practice. This plugin transmits only resource IDs and scheduling metadata, never patient contact or clinical data.",
+    "components": {
+        "protocols": [
+            {
+                "class": "visit_confirmed.protocols.appointment_events:AppointmentEvents",
+                "description": "Notifies Visit Confirmed when appointments are created, rescheduled, cancelled, or marked no-show.",
+                "data_access": {
+                    "event": "",
+                    "read": ["Appointment", "Patient"],
+                    "write": []
+                }
+            }
+        ],
+        "commands": [],
+        "content": [],
+        "effects": [],
+        "views": []
+    },
+    "secrets": ["VISIT_CONFIRMED_API_URL", "VISIT_CONFIRMED_API_KEY"],
+    "tags": {},
+    "references": [],
+    "license": "MIT",
+    "diagram": false,
+    "readme": "./README.md"
+}
