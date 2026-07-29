@@ -127,16 +127,16 @@
 
     <div class="step">
       <div class="num">1</div>
-      <p>Canvas fires <code>APPOINTMENT_CREATED</code>, and the plugin forwards
-         only resource IDs and the appointment time. <b>No names and no contact
-         details in the payload.</b></p>
+      <p>An appointment is <b>booked, rescheduled, cancelled, or no-showed</b>
+         in Canvas. The plugin forwards the event to VisitConfirmed.</p>
     </div>
 
     <div class="step">
       <div class="num">2</div>
-      <p>VisitConfirmed reads the demographics it needs from the <b>Canvas FHIR
-         API</b> over a scoped, credentialed connection, then texts and calls the
-         patient <b>in your practice's name</b>.</p>
+      <p>VisitConfirmed texts and calls the patient <b>in your practice's
+         name</b>, and answers what they ask. It reads the contact details it
+         needs from your Canvas FHIR API, over a credential <b>you grant and can
+         revoke</b>.</p>
     </div>
 
     <div class="step">

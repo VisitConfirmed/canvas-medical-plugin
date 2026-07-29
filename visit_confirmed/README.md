@@ -75,6 +75,12 @@ about which is which.
 So patient data does leave Canvas, through the FHIR connection that you
 authorize and can revoke, rather than through this plugin's event payload.
 
+The point of that split is not that less patient data moves, because the same
+demographics reach VisitConfirmed either way. It is that all of it moves over a
+credentialed channel you granted, can audit, and can revoke in one action, while
+the plugin running inside your instance holds no patient data and writes none to
+its logs.
+
 ## Screenshots
 
 A patient confirming a Canvas appointment over two-way SMS, with a question
