@@ -36,24 +36,24 @@
     padding: 6px 12px; border-radius: 999px; margin-bottom: 18px;
   }
   h1 {
-    font-size: 34px; line-height: 1.18; font-weight: 800;
-    letter-spacing: -.02em; margin-bottom: 26px;
+    font-size: 33px; line-height: 1.16; font-weight: 800;
+    letter-spacing: -.022em; margin-bottom: 14px;
   }
-  .step { display: flex; gap: 14px; margin-bottom: 18px; }
-  .num {
-    flex: 0 0 26px; width: 26px; height: 26px; border-radius: 999px;
-    background: hsl(var(--primary)); color: hsl(var(--primary-foreground));
-    font-size: 13px; font-weight: 700;
+  .sub {
+    font-size: 15.5px; line-height: 1.5; color: hsl(var(--muted-foreground));
+    margin-bottom: 26px;
+  }
+  .sub b { color: hsl(var(--foreground)); font-weight: 650; }
+  .step { display: flex; gap: 13px; margin-bottom: 15px; align-items: flex-start; }
+  .check {
+    flex: 0 0 22px; width: 22px; height: 22px; border-radius: 999px;
+    background: hsl(var(--primary) / .12); color: hsl(var(--primary));
     display: flex; align-items: center; justify-content: center;
-    margin-top: 1px;
+    margin-top: 2px;
   }
-  .step p { font-size: 14.5px; line-height: 1.55; color: hsl(var(--muted-foreground)); }
+  .check svg { width: 13px; height: 13px; }
+  .step p { font-size: 14.5px; line-height: 1.5; color: hsl(var(--muted-foreground)); }
   .step b { color: hsl(var(--foreground)); font-weight: 650; }
-  code {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 13px; background: hsl(var(--muted));
-    padding: 1px 5px; border-radius: 4px; color: hsl(var(--foreground));
-  }
 
   /* ---------- phone ---------- */
   .right { width: 340px; }
@@ -123,26 +123,30 @@
 
   <div class="left">
     <div class="eyebrow">Canvas SDK plugin</div>
-    <h1>From a Canvas appointment<br>to a confirmed visit</h1>
+    <h1>Your front desk stops<br>chasing confirmations</h1>
+    <p class="sub">One-way reminders get ignored. VisitConfirmed
+       <b>has the conversation instead</b>, in your practice's name.</p>
 
     <div class="step">
-      <div class="num">1</div>
-      <p>An appointment is <b>booked, rescheduled, cancelled, or no-showed</b>
-         in Canvas. The plugin forwards the event to VisitConfirmed.</p>
+      <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg></div>
+      <p>Every appointment booked in Canvas gets confirmed automatically.</p>
     </div>
 
     <div class="step">
-      <div class="num">2</div>
-      <p>VisitConfirmed texts and calls the patient <b>in your practice's
-         name</b>, and answers what they ask. It reads the contact details it
-         needs from your Canvas FHIR API, over a credential <b>you grant and can
-         revoke</b>.</p>
+      <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg></div>
+      <p>Patients get a real answer when they reply, not a queue.</p>
     </div>
 
     <div class="step">
-      <div class="num">3</div>
-      <p>Routine confirmations resolve on their own. <b>Only the exceptions
-         reach your staff</b>, like a patient who needs to reschedule.</p>
+      <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg></div>
+      <p>Keeps trying across <b>SMS and voice</b> until someone actually
+         responds.</p>
+    </div>
+
+    <div class="step">
+      <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg></div>
+      <p><b>Only the exceptions reach your staff</b>, like a patient who needs
+         a new time.</p>
     </div>
   </div>
 
@@ -195,7 +199,7 @@
       </div>
     </div>
 
-    <p class="whitelabel">Sent from the practice's own number.<br><b>VisitConfirmed never appears in patient messages.</b></p>
+    <p class="whitelabel">Sent from your own number.<br><b>Patients see your practice, never VisitConfirmed.</b></p>
   </div>
 
 </body>
