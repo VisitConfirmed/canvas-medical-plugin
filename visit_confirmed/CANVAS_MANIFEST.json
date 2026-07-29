@@ -2,7 +2,7 @@
     "sdk_version": "0.1.4",
     "plugin_version": "0.1.0",
     "name": "visit_confirmed",
-    "description": "AI appointment reminders that confirm visits, answer patient replies, and rebook cancellations and no-shows over SMS and voice. For scheduling and front-desk teams at any practice.",
+    "description": "AI appointment reminders that confirm visits and answer patient replies over two-way SMS and voice, passing only the exceptions to staff. For scheduling and front-desk teams at any practice.",
     "components": {
         "handlers": [
             {

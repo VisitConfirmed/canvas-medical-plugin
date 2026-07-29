@@ -1,16 +1,22 @@
-"""Visit Confirmed appointment-event connector.
+"""VisitConfirmed appointment-event connector.
 
 Forwards Canvas appointment lifecycle events (created, rescheduled, cancelled,
-no-show) to the Visit Confirmed platform, which then contacts the patient over
-SMS and voice to confirm, reschedule, or rebook the appointment and reduce
-no-shows.
+no-show) to the VisitConfirmed platform, which then contacts the patient over
+SMS and voice to confirm the visit and answer their questions. A patient who
+asks for a new time is handed to practice staff; this connector is inbound only
+and never writes appointments back into Canvas.
 
-Privacy by design: this plugin transmits only Canvas resource identifiers and
-scheduling metadata (appointment id, patient id, provider id, start time,
-duration). It never sends patient names, phone numbers, email addresses, or
-clinical data. Visit Confirmed resolves contactable details through the
-practice's own Canvas FHIR connection, under its Business Associate Agreement.
-That keeps patient PII out of this plugin's outbound calls and its logs.
+Scope of what this plugin sends: Canvas resource identifiers and scheduling
+metadata only (appointment id, patient id, provider id, start time, duration).
+It never sends patient names, phone numbers, email addresses, or clinical data,
+and never logs them.
+
+That is a claim about this plugin, not about the integration as a whole.
+VisitConfirmed does read patient demographics, including name and contact
+details, but over a separate channel: the practice's own Canvas FHIR API, via a
+scoped credentialed connection under a Business Associate Agreement. Keep the
+two channels distinct when describing this integration, because "no PHI leaves
+Canvas" is false and "this plugin sends no PHI" is true.
 """
 
 from typing import Any

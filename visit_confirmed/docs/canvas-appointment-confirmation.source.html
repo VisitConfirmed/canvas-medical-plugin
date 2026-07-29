@@ -128,14 +128,15 @@
     <div class="step">
       <div class="num">1</div>
       <p>Canvas fires <code>APPOINTMENT_CREATED</code>, and the plugin forwards
-         only resource IDs and the appointment time. <b>No names, phone numbers,
-         or clinical data leave Canvas.</b></p>
+         only resource IDs and the appointment time. <b>No names and no contact
+         details in the payload.</b></p>
     </div>
 
     <div class="step">
       <div class="num">2</div>
-      <p>Visit Confirmed texts and calls the patient <b>in your practice's
-         name</b>, and answers what they ask.</p>
+      <p>VisitConfirmed reads the demographics it needs from the <b>Canvas FHIR
+         API</b> over a scoped, credentialed connection, then texts and calls the
+         patient <b>in your practice's name</b>.</p>
     </div>
 
     <div class="step">
@@ -194,7 +195,7 @@
       </div>
     </div>
 
-    <p class="whitelabel">Sent from the practice's own number.<br><b>Visit Confirmed never appears in patient messages.</b></p>
+    <p class="whitelabel">Sent from the practice's own number.<br><b>VisitConfirmed never appears in patient messages.</b></p>
   </div>
 
 </body>
