@@ -13,7 +13,10 @@ practice's own Canvas FHIR connection, under its Business Associate Agreement.
 That keeps patient PII out of this plugin's outbound calls and its logs.
 """
 
+from typing import Any
+
 import arrow
+from canvas_sdk.effects import Effect
 from canvas_sdk.events import EventType
 from canvas_sdk.handlers.base import BaseHandler
 from canvas_sdk.utils import Http
@@ -42,10 +45,14 @@ class AppointmentEvents(BaseHandler):
         EventType.Name(EventType.APPOINTMENT_NO_SHOWED),
     ]
 
-    def compute(self):
+    def compute(self) -> list[Effect]:
         """Build a minimal, PII-free event payload and POST it to Visit Confirmed."""
         api_url = self.secrets.get("VISIT_CONFIRMED_API_URL")
         api_key = self.secrets.get("VISIT_CONFIRMED_API_KEY")
+
+        # `self.event.target.id`, not the `self.target` shortcut: that property is
+        # deprecated in SDK 0.11.0 and removed in 1.0.0.
+        appointment_id = self.event.target.id
 
         # Fail closed: with no endpoint or key configured, do nothing rather than
         # guess. A missing secret must never result in a half-formed outbound call.
@@ -54,12 +61,11 @@ class AppointmentEvents(BaseHandler):
                 "Visit Confirmed connector is not configured "
                 "(VISIT_CONFIRMED_API_URL / VISIT_CONFIRMED_API_KEY missing); "
                 "skipping appointment %s.",
-                self.target,
+                appointment_id,
             )
             return []
 
         event_name = EVENT_NAMES.get(self.event.type, "unknown")
-        appointment_id = self.target
 
         # Catch only the specific expected miss; anything else propagates to Sentry.
         try:
@@ -72,22 +78,23 @@ class AppointmentEvents(BaseHandler):
             )
             return []
 
-        payload = {
+        appointment_payload: dict[str, Any] = {
+            "id": str(appointment_id),
+            "patient_id": str(appointment.patient.id) if appointment.patient else None,
+            "provider_id": str(appointment.provider.id) if appointment.provider else None,
+            "start_time": arrow.get(appointment.start_time).isoformat(),
+            "duration_minutes": appointment.duration_minutes,
+        }
+        payload: dict[str, Any] = {
             "event_type": event_name,
             "timestamp": arrow.utcnow().isoformat(),
-            "appointment": {
-                "id": str(appointment_id),
-                "patient_id": str(appointment.patient.id) if appointment.patient else None,
-                "provider_id": str(appointment.provider.id) if appointment.provider else None,
-                "start_time": arrow.get(appointment.start_time).isoformat(),
-                "duration_minutes": appointment.duration_minutes,
-            },
+            "appointment": appointment_payload,
         }
 
         # Canvas represents a reschedule as a new appointment linked to the old one.
         if event_name == "appointment_created" and appointment.appointment_rescheduled_from:
             payload["event_type"] = "appointment_rescheduled"
-            payload["appointment"]["rescheduled_from_id"] = str(
+            appointment_payload["rescheduled_from_id"] = str(
                 appointment.appointment_rescheduled_from.id
             )
 
