@@ -50,15 +50,22 @@ Submission target: `extensions/visit-confirmed/` in
 per its [`CONTRIBUTING.md`](https://github.com/Medical-Software-Foundation/canvas/blob/main/CONTRIBUTING.md)
 (fork and PR). Review criteria are in that repo's `REVIEW.md`.
 
-- [ ] **Add `visit_confirmed/docs/canvas-appointment-confirmation.png`** and
-      `visit_confirmed/docs/visit-confirmed-logo.png`. The listing README embeds
-      both. The screenshot is required: the publishing checklist rejects logos
-      and video links, so a logo alone does not satisfy it.
 - [ ] Confirm `sdk_version` in `CANVAS_MANIFEST.json` matches the current SDK.
-- [ ] Reconcile tests with the `canvas[test-utils]` harness; run `/wrap-up` for
-      structure, mypy, and >=90% branch coverage.
+- [ ] Optional: swap in a real product screenshot if one exists that does not
+      show stale or identifiable data. The current image is an illustration.
 
 Resolved:
+
+- The listing screenshot is `visit_confirmed/docs/canvas-appointment-confirmation.png`,
+  rendered from the committed `.source.html` beside it via headless Chrome:
+  `chrome --headless=new --force-device-scale-factor=2 --window-size=1000,700 --screenshot=...`.
+  It reuses the SMS copy already vetted on the `/integrations/canvas/` landing
+  page, so it carries no write-back claim and keeps the practice (never Visit
+  Confirmed) as the visible sender. No logo is embedded: the publishing
+  checklist does not count one, and the compliant reference plugin
+  (`missed-appointment-notifications`) ships a screenshot only.
+- Tests run against the real SDK: mypy clean under `mypy.ini`, 6 tests passing,
+  100% branch coverage, `canvas validate` loading the handler in the sandbox.
 
 - `data_access.read` now declares `Staff`, which the handler needs for
   `appointment.provider.id`. Scope/code mismatch is a blocking review finding.

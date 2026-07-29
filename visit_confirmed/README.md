@@ -1,5 +1,3 @@
-![Visit Confirmed](docs/visit-confirmed-logo.png)
-
 # Visit Confirmed Appointment Reminders and No-Show Recovery
 
 ## What it does
@@ -72,10 +70,15 @@ with your practice.
 
 ## Screenshots
 
-A patient confirming, then rescheduling, an appointment booked in Canvas. Visit
-Confirmed holds the conversation and writes the new time back to the schedule:
+A patient confirming a Canvas appointment over two-way SMS, with a question
+answered along the way. The conversation goes out in the practice's name, and a
+patient who needs a new time is handed to staff rather than booked automatically:
 
-![Visit Confirmed rescheduling a Canvas appointment over SMS](docs/canvas-appointment-confirmation.png)
+![Two-way SMS thread confirming a Canvas appointment, sent in the practice's name](docs/canvas-appointment-confirmation.png)
+
+The image is generated from [`docs/canvas-appointment-confirmation.source.html`](docs/canvas-appointment-confirmation.source.html),
+so it can be re-rendered when the flow changes. It is an illustration of the
+conversation, not a capture of real patient data.
 
 ## About Visit Confirmed
 
