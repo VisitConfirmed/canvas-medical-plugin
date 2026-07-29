@@ -15,8 +15,8 @@ from unittest.mock import MagicMock, patch
 
 from canvas_sdk.events import EventType
 
-from visit_confirmed.protocols import appointment_events
-from visit_confirmed.protocols.appointment_events import AppointmentEvents
+from visit_confirmed.handlers import appointment_events
+from visit_confirmed.handlers.appointment_events import AppointmentEvents
 
 API_URL = "https://api.example.test/canvas/events"
 API_KEY = "vc-test-key"

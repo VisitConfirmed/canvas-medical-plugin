@@ -2,15 +2,15 @@
     "sdk_version": "0.1.4",
     "plugin_version": "0.1.0",
     "name": "visit_confirmed",
-    "description": "Sends appointment lifecycle events to Visit Confirmed, which runs AI-driven two-way SMS and voice outreach to confirm, reschedule, and rebook appointments and reduce no-shows. For scheduling teams at any practice. This plugin transmits only resource IDs and scheduling metadata, never patient contact or clinical data.",
+    "description": "AI appointment reminders that confirm visits, answer patient replies, and rebook cancellations and no-shows over SMS and voice. For scheduling and front-desk teams at any practice.",
     "components": {
-        "protocols": [
+        "handlers": [
             {
-                "class": "visit_confirmed.protocols.appointment_events:AppointmentEvents",
+                "class": "visit_confirmed.handlers.appointment_events:AppointmentEvents",
                 "description": "Notifies Visit Confirmed when appointments are created, rescheduled, cancelled, or marked no-show.",
                 "data_access": {
                     "event": "",
-                    "read": ["Appointment", "Patient"],
+                    "read": ["Appointment", "Patient", "Staff"],
                     "write": []
                 }
             }
@@ -20,8 +20,13 @@
         "effects": [],
         "views": []
     },
-    "secrets": ["VISIT_CONFIRMED_API_URL", "VISIT_CONFIRMED_API_KEY"],
-    "tags": {},
+    "variables": [
+        {"name": "VISIT_CONFIRMED_API_URL", "sensitive": true},
+        {"name": "VISIT_CONFIRMED_API_KEY", "sensitive": true}
+    ],
+    "tags": {
+        "interaction_modes_and_utilization": ["auto_followup"]
+    },
     "references": [],
     "license": "MIT",
     "diagram": false,

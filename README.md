@@ -16,9 +16,10 @@ this file is developer/build notes.
 
 ```
 visit_confirmed/                 # the plugin package (matches CANVAS_MANIFEST name)
-  CANVAS_MANIFEST.json           # components, secrets, FHIR scopes -> feeds the catalog
+  CANVAS_MANIFEST.json           # components, variables, FHIR scopes -> feeds the catalog
   README.md                      # public catalog listing (publishing-checklist compliant)
-  protocols/
+  docs/                          # images embedded by the listing README
+  handlers/
     appointment_events.py        # BaseHandler: forwards APPOINTMENT_* events to VC
 tests/
   test_appointment_events.py     # behavior tests (reconcile with `canvas init` scaffold)
@@ -44,17 +45,28 @@ settings page.
 
 ## Before submitting to the catalog
 
-- [ ] Replace the placeholder image in `visit_confirmed/README.md` with a real
-      **embedded screenshot** (the publishing checklist rejects logos and video
-      links).
+Submission target: `extensions/visit-confirmed/` in
+[`Medical-Software-Foundation/canvas`](https://github.com/Medical-Software-Foundation/canvas),
+per its [`CONTRIBUTING.md`](https://github.com/Medical-Software-Foundation/canvas/blob/main/CONTRIBUTING.md)
+(fork and PR). Review criteria are in that repo's `REVIEW.md`.
+
+- [ ] **Add `visit_confirmed/docs/canvas-appointment-confirmation.png`** and
+      `visit_confirmed/docs/visit-confirmed-logo.png`. The listing README embeds
+      both. The screenshot is required: the publishing checklist rejects logos
+      and video links, so a logo alone does not satisfy it.
 - [ ] Confirm `sdk_version` in `CANVAS_MANIFEST.json` matches the current SDK.
-- [ ] Reconcile `data_access.read` scopes (`Appointment`, `Patient`) with the
-      SDK's accepted scope vocabulary.
 - [ ] Reconcile tests with the `canvas[test-utils]` harness; run `/wrap-up` for
       structure, mypy, and >=90% branch coverage.
-- [ ] Decide repo home (e.g. a Visit Confirmed GitHub org) and set the public
-      `githubUrl` referenced by the submission.
-- [ ] Confirm with Canvas: (a) PHI-over-HTTP posture for a connector that posts
-      IDs only, and (b) whether `canvas/gtm-extensions` is the right home for a
-      branded listing vs. a generic reference plugin.
+
+Resolved:
+
+- `data_access.read` now declares `Staff`, which the handler needs for
+  `appointment.provider.id`. Scope/code mismatch is a blocking review finding.
+- `components.handlers` and `variables` (with `sensitive: true`) replace
+  `components.protocols` and the deprecated `secrets` key. Both validated
+  against the CLI's official `manifest_schema.py`.
+- Repo home is this public repo. Branded vendor listings are accepted in
+  `Medical-Software-Foundation/canvas`: see `extensions/nabla`, which carries
+  vendor logo, marketing copy, and a vendor-account requirement. The
+  `gtm-extensions` question is moot.
 ```
