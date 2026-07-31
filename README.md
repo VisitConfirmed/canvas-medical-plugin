@@ -50,11 +50,17 @@ Submission target: `extensions/visit-confirmed/` in
 per its [`CONTRIBUTING.md`](https://github.com/Medical-Software-Foundation/canvas/blob/main/CONTRIBUTING.md)
 (fork and PR). Review criteria are in that repo's `REVIEW.md`.
 
-- [ ] Confirm `sdk_version` in `CANVAS_MANIFEST.json` matches the current SDK.
 - [ ] Optional: swap in a real product screenshot if one exists that does not
       show stale or identifiable data. The current image is an illustration.
 
 Resolved:
+
+- `sdk_version` stays `0.1.4`. It tracks the manifest schema, not the CLI
+  version, and is what `canvas init` emits and what every merged reference
+  plugin declares.
+- Reviewed against the catalog repo's `CLAUDE.md` plugin checklist, not just
+  `REVIEW.md`. That surfaced the missing `entered_in_error` filter and the
+  missing `select_related`, both now fixed.
 
 - The listing screenshot is `visit_confirmed/docs/canvas-appointment-confirmation.png`,
   rendered from the committed `.source.html` beside it via headless Chrome:
